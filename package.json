@@ -1,0 +1,54 @@
+{
+  "name": "n8n-nodes-nodecode",
+  "version": "0.1.0",
+  "description": "Call Nodecode Cyber v1 (native FP8 abliterated DeepSeek V4.1 Flash 1017, memory-only ZDR) in n8n workflows",
+  "license": "MIT",
+  "homepage": "https://nodecode.ai/cyber",
+  "keywords": [
+    "n8n-community-node-package",
+    "nodecode",
+    "cyber-v1",
+    "deepseek",
+    "llm",
+    "security",
+    "zero-data-retention"
+  ],
+  "author": {
+    "name": "Foresight Labs",
+    "email": "hi@nodecode.ai",
+    "url": "https://nodecode.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nodecode-ai/n8n-nodes-nodecode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nodecode-ai/n8n-nodes-nodecode/issues"
+  },
+  "files": [
+    "dist/nodes",
+    "dist/credentials"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs'); for (const f of ['Nodecode.node.json','nodecode.svg','nodecode.dark.svg']) fs.copyFileSync('nodes/Nodecode/'+f, 'dist/nodes/Nodecode/'+f);\"",
+    "test": "npm run build && node --test tests/*.test.cjs"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/NodecodeApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Nodecode/Nodecode.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.8.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
