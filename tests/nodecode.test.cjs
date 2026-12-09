@@ -19,6 +19,7 @@ test('package.json declares valid n8n community node entrypoints that exist in d
 test('NodecodeApi credentials authenticate via Bearer header and test GET /models', () => {
 	const cred = new NodecodeApi();
 	assert.equal(cred.name, 'nodecodeApi');
+	assert.ok(cred.icon);
 	assert.equal(cred.authenticate.properties.headers.Authorization, '=Bearer {{$credentials.apiKey}}');
 	assert.equal(cred.test.request.url, '/models');
 	assert.equal(cred.test.request.method, 'GET');
@@ -37,9 +38,8 @@ test('Nodecode node executes chatCompletion and listModels cleanly', async () =>
 			const map = {
 				operation: 'chatCompletion',
 				model: 'nodecode-cyber-v1',
-				systemPrompt: 'You are a security engineer.',
 				prompt: 'Check headers.',
-				options: { temperature: 0.2, maxTokens: 512 },
+				options: { systemPrompt: 'You are a security engineer.', temperature: 0.2, maxTokens: 512 },
 			};
 			return map[name];
 		},

@@ -2,6 +2,7 @@ import type {
 	IAuthenticateGeneric,
 	ICredentialTestRequest,
 	ICredentialType,
+	Icon,
 	INodeProperties,
 } from 'n8n-workflow';
 
@@ -9,6 +10,8 @@ export class NodecodeApi implements ICredentialType {
 	name = 'nodecodeApi';
 
 	displayName = 'Nodecode API';
+
+	icon: Icon = { light: 'file:../nodes/Nodecode/nodecode.svg', dark: 'file:../nodes/Nodecode/nodecode.dark.svg' };
 
 	documentationUrl = 'https://nodecode.ai/docs/cyber';
 

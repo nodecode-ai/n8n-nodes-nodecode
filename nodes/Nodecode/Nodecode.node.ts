@@ -4,8 +4,9 @@ import type {
 	INodeExecutionData,
 	INodeType,
 	INodeTypeDescription,
+	JsonObject,
 } from 'n8n-workflow';
-import { NodeOperationError } from 'n8n-workflow';
+import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 
 export class Nodecode implements INodeType {
 	description: INodeTypeDescription = {
@@ -19,8 +20,8 @@ export class Nodecode implements INodeType {
 		defaults: {
 			name: 'Nodecode Cyber v1',
 		},
-		inputs: ['main'],
-		outputs: ['main'],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		usableAsTool: true,
 		credentials: [
 			{
@@ -64,19 +65,6 @@ export class Nodecode implements INodeType {
 				description: 'Model ID served by Nodecode (default: nodecode-cyber-v1)',
 			},
 			{
-				displayName: 'System Prompt',
-				name: 'systemPrompt',
-				type: 'string',
-				typeOptions: { rows: 3 },
-				default: '',
-				displayOptions: {
-					show: {
-						operation: ['chatCompletion'],
-					},
-				},
-				description: 'Optional system instruction prepended to messages',
-			},
-			{
 				displayName: 'Prompt',
 				name: 'prompt',
 				type: 'string',
@@ -103,18 +91,26 @@ export class Nodecode implements INodeType {
 				},
 				options: [
 					{
-						displayName: 'Temperature',
-						name: 'temperature',
-						type: 'number',
-						typeOptions: { minValue: 0, maxValue: 2, numberPrecision: 2 },
-						default: 0.7,
-					},
-					{
 						displayName: 'Max Tokens',
 						name: 'maxTokens',
 						type: 'number',
 						typeOptions: { minValue: 1, maxValue: 131072 },
 						default: 4096,
+					},
+					{
+						displayName: 'System Prompt',
+						name: 'systemPrompt',
+						type: 'string',
+						typeOptions: { rows: 3 },
+						default: '',
+						description: 'Optional system instruction prepended to messages',
+					},
+					{
+						displayName: 'Temperature',
+						name: 'temperature',
+						type: 'number',
+						typeOptions: { minValue: 0, maxValue: 2, numberPrecision: 2 },
+						default: 0.7,
 					},
 				],
 			},
@@ -147,9 +143,9 @@ export class Nodecode implements INodeType {
 
 				if (operation === 'chatCompletion') {
 					const model = this.getNodeParameter('model', i) as string;
-					const systemPrompt = this.getNodeParameter('systemPrompt', i) as string;
 					const prompt = this.getNodeParameter('prompt', i) as string;
 					const options = this.getNodeParameter('options', i) as IDataObject;
+					const systemPrompt = String(options.systemPrompt ?? '');
 
 					const messages: Array<{ role: string; content: string }> = [];
 					if (systemPrompt.trim()) {
@@ -207,7 +203,7 @@ export class Nodecode implements INodeType {
 					});
 					continue;
 				}
-				throw error;
+				throw new NodeApiError(this.getNode(), error as JsonObject, { itemIndex: i });
 			}
 		}
 
