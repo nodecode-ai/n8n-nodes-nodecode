@@ -1,6 +1,6 @@
 # n8n-nodes-nodecode
 
-Official [n8n](https://n8n.io) community node for **[Nodecode Cyber v1](https://nodecode.ai/cyber)** (`nodecode-cyber-v1`) - native FP8 abliterated DeepSeek V4.1 Flash 1017 with 1M context, `$0.009/M` cached input (`50%` off weekends), and memory-only zero data retention operated by Foresight Labs (Netherlands, KvK 97182214).
+Official [n8n](https://n8n.io) community node for **[Nodecode Cyber v1](https://nodecode.ai/cyber)** (`nodecode-cyber-v1`) - native FP8 abliterated DeepSeek V4.1 Flash 1017 with 1M context, `$0.009/M` cached input, and memory-only zero data retention operated by Foresight Labs (Netherlands, KvK 97182214).
 
 - **Product & Pricing:** [nodecode.ai/cyber](https://nodecode.ai/cyber) · [nodecode.ai/pricing](https://nodecode.ai/pricing)
 - **Zero Data Retention Spec:** [nodecode.ai/zero-data-retention](https://nodecode.ai/zero-data-retention)
