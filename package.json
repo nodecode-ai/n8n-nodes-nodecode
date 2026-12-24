@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-nodecode",
-  "version": "0.1.1",
-  "description": "Call Nodecode Cyber v1 (native FP8 abliterated DeepSeek V4.1 Flash 1017, memory-only ZDR) in n8n workflows",
+  "version": "0.1.2",
+  "description": "Call Nodecode Cyber v1 (abliterated DeepSeek V4.1 Flash 1214, memory-only ZDR) in n8n workflows",
   "license": "MIT",
   "homepage": "https://nodecode.ai/cyber",
   "keywords": [

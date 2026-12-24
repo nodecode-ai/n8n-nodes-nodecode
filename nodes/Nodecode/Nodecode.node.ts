@@ -16,7 +16,7 @@ export class Nodecode implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"]}}',
-		description: 'Call Nodecode Cyber v1 (abliterated DeepSeek V4.1 Flash 1017, memory-only ZDR)',
+		description: 'Call Nodecode Cyber v1 (abliterated DeepSeek V4.1 Flash 1214, memory-only ZDR)',
 		defaults: {
 			name: 'Nodecode Cyber v1',
 		},
@@ -45,7 +45,7 @@ export class Nodecode implements INodeType {
 					{
 						name: 'List Models',
 						value: 'listModels',
-						description: 'Fetch live models and pricing from /v1/models',
+						description: 'Fetch live models from /v1/models',
 						action: 'List available models',
 					},
 				],
